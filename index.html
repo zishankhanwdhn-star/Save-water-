@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Save Water - Complete Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#f8f9fa;color:#333;line-height:1.6;scroll-behavior:smooth;transition:0.3s;}
+.dark-mode{background:#121212;color:#ddd;}
+header{background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center/cover;height:100px;position:sticky;top:0;z-index:100;}
+.nav-container{width:90%;margin:auto;display:flex;justify-content:space-between;align-items:center;height:100%;}
+.nav-container h1{color:#fff;font-size:28px;text-shadow:2px 2px 4px #000;}
+nav ul{display:flex;list-style:none;}
+nav ul li{margin-left:18px;}
+nav ul li a{text-decoration:none;color:#fff;font-weight:600;font-size:16px;transition:0.3s;}
+nav ul li a:hover{color:#ffd700;}
+.hero{background:url('https://images.unsplash.com/photo-1505238680356-667803448bb6') no-repeat center center/cover;height:70vh;display:flex;justify-content:center;align-items:center;color:#fff;text-align:center;position:relative;}
+.hero::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);}
+.hero-content{position:relative;z-index:1;}
+.hero-content h2{font-size:50px;margin-bottom:10px;}
+.hero-content p{font-size:22px;}
+.section{padding:50px 0;text-align:center;width:90%;margin:auto;}
+.section h2{font-size:34px;margin-bottom:20px;color:#2E7D32;}
+.section p{max-width:900px;margin:auto;font-size:18px;margin-bottom:20px;}
+.cards,.gallery,.blogs,.facts,.testimonials,.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:20px;}
+.card,.gallery-item,.blog,.fact,.testimonial,.faq-item{background:#fff;padding:20px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.1);transition:0.3s;}
+.card:hover,.gallery-item:hover,.blog:hover,.fact:hover,.testimonial:hover,.faq-item:hover{transform:translateY(-8px);box-shadow:0 8px 20px rgba(0,0,0,0.2);}
+.gallery-item img{width:100%;border-radius:8px;}
+iframe{width:100%;height:220px;border-radius:10px;}
+ul li a{text-decoration:none;color:#2E7D32;font-weight:600;}
+ul li a:hover{color:#007BFF;}
+footer{background:#2E7D32;color:white;text-align:center;padding:15px 0;margin-top:30px;}
+button{cursor:pointer;}
+/* Scroll to Top */
+#topBtn{display:none;position:fixed;bottom:20px;right:20px;z-index:99;background:#2E7D32;color:#fff;border:none;padding:12px;border-radius:50%;font-size:18px;cursor:pointer;}
+/* Dark Mode Toggle */
+.toggle-btn{background:#fff;border:none;padding:8px 14px;border-radius:6px;font-weight:600;cursor:pointer;}
+.dark-mode .toggle-btn{background:#444;color:#fff;}
+@media(max-width:768px){.hero-content h2{font-size:34px;}}
+</style>
+</head>
+<body>
+<header>
+    <div class="nav-container">
+        <h1>Save Water</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#tips">Tips</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="toggle-btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+    </div>
+</header>
+
+<!-- Hero -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h2>Water is Life</h2>
+        <p>Join the movement to save water for a better future</p>
+    </div>
+</section>
+
+<!-- Live Water Counter -->
+<section class="section">
+    <h2>Real-Time Water Waste Counter</h2>
+    <p>Every second, water is wasted globally. See the live counter below:</p>
+    <h3 id="counter" style="font-size:28px;color:#E53935;">0 Liters</h3>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section">
+    <h2>About Us</h2>
+    <p>Our mission is to spread awareness and provide practical solutions for water conservation worldwide.</p>
+
+    <!-- Facts -->
+    <h3 style="margin-top:30px;color:#2E7D32;">Water Facts</h3>
+    <div class="facts">
+        <div class="fact"><h3>1%</h3><p>Only 1% of Earth's water is drinkable.</p></div>
+        <div class="fact"><h3>70%</h3><p>The human body is about 70% water.</p></div>
+        <div class="fact"><h3>2.2B</h3><p>People lack safe drinking water globally.</p></div>
+    </div>
+
+    <!-- UN Links -->
+    <h4 style="margin-top:20px;color:#2E7D32;">Learn More About:</h4>
+    <ul style="text-align:left;max-width:700px;margin:20px auto;font-size:18px;">
+        <li><a href="https://www.unwater.org/water-facts/water-and-climate-change" target="_blank">Climate Change</a></li>
+        <li><a href="https://www.unwater.org/water-facts/water-and-disasters" target="_blank">Disasters</a></li>
+        <li><a href="https://www.unwater.org/water-facts/water-and-ecosystems" target="_blank">Ecosystems</a></li>
+        <li><a href="https://www.unwater.org/water-facts/financing-water-and-sanitation" target="_blank">Financing</a></li>
+        <li><a href="https://www.unwater.org/water-facts/water-food-and-energy" target="_blank">Food and Energy</a></li>
+        <li><a href="https://www.unwater.org/water-facts/water-and-gender" target="_blank">Gender</a></li>
+        <li><a href="https://www.unwater.org/water-facts/handwashing-and-hand-hygiene" target="_blank">Handwashing</a></li>
+        <li><a href="https://www.unwater.org/water-facts/human-rights-water-and-sanitation" target="_blank">Human Rights</a></li>
+        <li><a href="https://www.unwater.org/water-facts/water-and-peace" target="_blank">Peace</a></li>
+        <li><a href="https://www.unwater.org/water-facts/water-quality-and-wastewater" target="_blank">Quality</a></li>
+        <li><a href="https://www.unwater.org/water-facts/water-scarcity" target="_blank">Scarcity</a></li>
+        <li><a href="https://www.unwater.org/water-facts/transboundary-waters" target="_blank">Transboundary</a></li>
+        <li><a href="https://www.unwater.org/water-facts/water-and-urbanization" target="_blank">Urbanization</a></li>
+        <li><a href="https://www.unwater.org/water-facts/wash-water-sanitation-and-hygiene" target="_blank">WASH</a></li>
+    </ul>
+
+    <!-- Blogs -->
+    <h3 style="margin-top:30px;color:#2E7D32;">Articles</h3>
+    <div class="blogs">
+        <div class="blog"><h4>Why Every Drop Counts</h4><p>Learn why saving water matters...</p></div>
+        <div class="blog"><h4>Rainwater Harvesting Tips</h4><p>Easy methods for collection.</p></div>
+        <div class="blog"><h4>Global Water Crisis Explained</h4><p>Know the facts and solutions.</p></div>
+    </div>
+
+    <!-- Videos -->
+    <h3 style="margin-top:30px;color:#2E7D32;">Awareness Videos</h3>
+    <iframe src="https://www.youtube.com/embed/2aAVCxeoTO4" allowfullscreen></iframe>
+    <iframe src="https://www.youtube.com/embed/Cb-pTBoKZ28" allowfullscreen></iframe>
+
+    <!-- Tools -->
+    <h3 style="margin-top:30px;color:#2E7D32;">Water Usage Calculator</h3>
+    <p>Estimate your daily water use:</p>
+    <input type="number" id="showers" placeholder="Showers per day">
+    <input type="number" id="minutes" placeholder="Minutes per shower">
+    <button onclick="calculateWater()">Calculate</button>
+    <p id="result" style="margin-top:10px;font-weight:bold;"></p>
+
+    <!-- Events -->
+    <h3 style="margin-top:30px;color:#2E7D32;">Upcoming Events</h3>
+    <ul style="list-style:none;">
+        <li>🌍 World Water Day - March 22, 2025</li>
+        <li>🏃 Save Water Marathon - April 15, 2025</li>
+        <li>🧹 Community Cleanup - May 10, 2025</li>
+    </ul>
+
+    <!-- Resources -->
+    <h3 style="margin-top:30px;color:#2E7D32;">Download Resources</h3>
+    <a href="#" style="display:block;margin-top:10px;">📄 Save Water Guide (PDF)</a>
+    <a href="#" style="display:block;margin-top:10px;">📄 Global Water Report (PDF)</a>
+</section>
+
+<!-- Tips -->
+<section id="tips" class="section">
+    <h2>Water Saving Tips</h2>
+    <div class="cards">
+        <div class="card"><h3>Turn off taps</h3><p>Close taps while brushing or washing dishes.</p></div>
+        <div class="card"><h3>Fix leaks</h3><p>Repair leaking taps and pipes immediately.</p></div>
+        <div class="card"><h3>Short showers</h3><p>Limit showers to 5 minutes.</p></div>
+        <div class="card"><h3>Harvest rainwater</h3></div>
+        <div class="card"><h3>Use bucket for washing</h3></div>
+        <div class="card"><h3>Install low-flow devices</h3></div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section">
+    <h2>What People Say</h2>
+    <div class="testimonials">
+        <div class="testimonial"><p>"This website inspired me to reduce my water use!"</p><h4>- Ramesh</h4></div>
+        <div class="testimonial"><p>"Amazing tips! Now my family saves 30 liters daily."</p><h4>- Priya</h4></div>
+        <div class="testimonial"><p>"The calculator showed me how much water I waste. Eye-opener!"</p><h4>- Ahmed</h4></div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq">
+        <div class="faq-item"><h4>Why should I save water?</h4><p>Because fresh water is limited and essential for life.</p></div>
+        <div class="faq-item"><h4>How can kids help?</h4><p>By turning off taps and spreading awareness at school.</p></div>
+        <div class="faq-item"><h4>What is rainwater harvesting?</h4><p>Collecting and storing rainwater for future use.</p></div>
+    </div>
+</section>
+
+<!-- Newsletter -->
+<section class="section">
+    <h2>Subscribe for Updates</h2>
+    <p>Get the latest water conservation news directly in your inbox.</p>
+    <form>
+        <input type="email" placeholder="Enter your email" style="padding:10px;width:250px;border-radius:6px;border:1px solid #ccc;">
+        <button type="submit" style="padding:10px 16px;background:#2E7D32;color:#fff;border:none;border-radius:6px;">Subscribe</button>
+    </form>
+</section>
+
+<!-- Gallery -->
+<section id="gallery" class="section">
+    <h2>Gallery</h2>
+    <div class="gallery">
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1503437313881-503a9122649d"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1505238680356-667803448bb6"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad"></div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="section" style="background:url('https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0') no-repeat center center/cover;position:relative;">
+    <div style="background:rgba(0,0,0,0.6);padding:40px;border-radius:12px;max-width:600px;margin:auto;color:#fff;">
+        <h2 style="color:#fff;">Contact Us</h2>
+        <p style="margin-bottom:15px;">Fill out the form below and we’ll respond quickly.</p>
+        <form action="https://formsubmit.co/zishankhanwdhn@gmail.com" method="POST">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_subject" value="New Contact Form Submission">
+            <input style="padding:14px;border-radius:8px;border:none;width:100%;margin-bottom:15px;" type="text" name="name" placeholder="Your Full Name" required>
+            <input style="padding:14px;border-radius:8px;border:none;width:100%;margin-bottom:15px;" type="email" name="email" placeholder="Your Email Address" required>
+            <textarea style="padding:14px;border-radius:8px;border:none;width:100%;margin-bottom:15px;" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+            <button style="width:100%;padding:14px;background:#4CAF50;color:#fff;font-size:18px;border:none;border-radius:8px;cursor:pointer;transition:0.3s;" type="submit">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 SaveWater.org | All Rights Reserved</p>
+</footer>
+
+<!-- Scroll to Top Button -->
+<button onclick="topFunction()" id="topBtn">↑</button>
+
+<script>
+/* Dark Mode */
+function toggleDarkMode(){
+    document.body.classList.toggle("dark-mode");
+}
+
+/* Water Counter */
+let count=0;
+setInterval(()=>{count+=50;document.getElementById("counter").innerText=count+" Liters";},1000);
+
+/* Scroll to Top */
+let topBtn=document.getElementById("topBtn");
+window.onscroll=function(){if(document.body.scrollTop>200||document.documentElement.scrollTop>200){topBtn.style.display="block";}else{topBtn.style.display="none";}};
+function topFunction(){document.body.scrollTop=0;document.documentElement.scrollTop=0;}
+
+/* Calculator */
+function calculateWater(){
+    let showers=document.getElementById('showers').value;
+    let minutes=document.getElementById('minutes').value;
+    if(showers && minutes){
+        let waterUsed=showers*minutes*10; // 10 liters per min approx
+        document.getElementById('result').innerText="You use approx "+waterUsed+" liters/day in showers.";
+    }else{
+        document.getElementById('result').innerText="Please enter both values.";
+    }
+}
+</script>
+</body>
+</html>
